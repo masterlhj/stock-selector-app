@@ -81,7 +81,7 @@ footer.ft h4{color:#fff;font-size:14px;margin:0 0 8px}footer.ft button{display:b
  <button class="brand" data-go="home" type="button" aria-label="Home"><i>Q</i><span><b>Multi-factor selection</b><small>Quantum Equity Research · yfinance</small></span></button>
  <button id="burger" type="button" aria-expanded="false" aria-controls="tabs">Menu</button>
  <nav id="tabs" aria-label="Main menu">
-  <button data-t="home">Home</button><button data-t="insight">Our Insight</button><button data-t="blog">Blog</button><button data-t="tool">Selector</button><button data-t="optim">Portfolio</button><button data-t="ew">Early warning</button><a class="ext" href="https://claude.ai/artifact/KavbC9ErxmhZX4pthqkZeF#758f274b-03e4" target="_blank" rel="noopener">Paper ↗</a>
+  <button data-t="home">Home</button><button data-t="insight">Our Insight</button><button data-t="blog">Blog</button><button data-t="tool">Selector</button><button data-t="optim">Portfolio</button><button data-t="ew">Early warning</button><a class="ext" href="https://claude.ai/artifact/CnNgPfpCqDmAMDGBcW1Pwj" target="_blank" rel="noopener">Reports ↗</a>
   <details class="dd" id="ddRep"><summary>Report</summary><div class="menu">
    <button data-t="summary">Report summary</button><button data-t="sheet">Stock analysis</button><button data-t="picks">Top picks</button><button data-t="valuation">Valuation</button><button data-t="earnings">Earnings & quality</button><button data-t="risk">Momentum & risk</button><button data-t="factors">Factors & portfolio</button><button data-t="sector">Market & sectors</button>
   </div></details>
@@ -890,7 +890,7 @@ svg.ewch{width:100%;display:block}svg.ewch text{font:12px Inter,sans-serif;fill:
 
 <footer class="ft"><div class="wrap">
  <div><p style="color:#fff;font:600 18px/1.2 'Source Serif 4',Georgia,serif;margin-bottom:8px">Multi-factor stock selection</p><p>Korea and US stock selection and automated investment reports based on yfinance data. All results are computed by fixed rules and are not a recommendation to buy or sell any security. Investment decisions and responsibility rest with the user.</p><p>Quantum Equity Research</p></div>
- <div><h4>Analysis</h4><button data-go="home">Home</button><button data-go="insight">Our Insight</button><button data-go="blog">Blog</button><button data-go="tool">Stock selector</button><button data-go="optim">Portfolio construction</button><button data-go="ew">Early warning</button><a href="https://claude.ai/artifact/KavbC9ErxmhZX4pthqkZeF#758f274b-03e4" target="_blank" rel="noopener" style="display:block;color:inherit;padding:6px 0">Research paper ↗</a><button data-go="method">Methodology & code</button></div>
+ <div><h4>Analysis</h4><button data-go="home">Home</button><button data-go="insight">Our Insight</button><button data-go="blog">Blog</button><button data-go="tool">Stock selector</button><button data-go="optim">Portfolio construction</button><button data-go="ew">Early warning</button><a href="https://claude.ai/artifact/CnNgPfpCqDmAMDGBcW1Pwj" target="_blank" rel="noopener" style="display:block;color:inherit;padding:6px 0">Monthly Research Book ↗</a><a href="https://claude.ai/artifact/9CdFrkQhEHt6sXBe8G9nyc" target="_blank" rel="noopener" style="display:block;color:inherit;padding:6px 0">Technology Document ↗</a><a href="https://claude.ai/artifact/KavbC9ErxmhZX4pthqkZeF#758f274b-03e4" target="_blank" rel="noopener" style="display:block;color:inherit;padding:6px 0">Methodology paper ↗</a><button data-go="method">Methodology & code</button></div>
  <div><h4>Investment report</h4><button data-go="summary">Report summary</button><button data-go="sheet">Stock analysis</button><button data-go="picks">Top picks</button><button data-go="valuation">Valuation</button></div>
  <div><h4>&nbsp;</h4><button data-go="earnings">Earnings & quality</button><button data-go="risk">Momentum & risk</button><button data-go="factors">Factors & portfolio</button><button data-go="sector">Market & sectors</button></div>
 </div></footer>
@@ -1392,7 +1392,7 @@ function saveBrief(b) {
   clearTimeout(briefTimer);
   briefTimer = setTimeout(async () => {
     const db = await dbReady();
-    if (!db) { $('dbnote').textContent = 'Not connected to the storage used by the email report (check that you are signed in).'; return; }
+    if (!db) { $('dbnote').textContent = 'Results in the app are not used in the morning email report.'; return; }
     try {
       /* 다른 기기(휴대폰 등)의 오래된 데이터가 최신 보고서를 덮어쓰지 않도록: 이 기기에서 방금 파일을 올린 경우가 아니면 데이터 기준 시각이 같거나 새로울 때만 저장 */
       if (!freshUpload) { const cur = await db.doc('briefs/latest').get();
@@ -2776,7 +2776,7 @@ const INSL = {
   serK: ['도구', '분석'], ewSvc: ['조기경보', '코스피·S&P 500 하락 확률, 교통 신호등 경보, 시나리오와 대응 지침'],
   nl: [['정기 발행', '아침 보고서 메일', '마지막 결과를 매일 오전 6시 48분에 요약해 메일로 보냅니다. 영어 번역본이 함께 들어갑니다.', '06:48', ''],
    ['경보', '조기경보 신호등', '결과 엑셀을 올릴 때마다 코스피와 S&P 500의 하락 확률과 경보 단계를 다시 계산합니다.', '', 'ew'],
-   ['논문', '논문 부록', '아티팩트의 분석 결과를 논문 형식 보고서의 한국어·영어 부록으로 정리합니다.', '§', 'paper']],
+   ['논문', '방법론 논문', '12가지 방법의 수식과 검증을 담은 논문입니다. 최신 결과는 한국어·영어 부록에 정리합니다.', '§', 'paper']],
   ackP: '자료를 제공한 아래 출처에 감사드립니다.',
   allT: '모든 인사이트', allS: '위의 주제 버튼으로 걸러 볼 수 있습니다. 카드를 누르면 근거가 있는 화면으로 이동합니다.',
   ackT: '감사의 말과 데이터 출처', ackS: '모든 인사이트는 아래 자료로 계산한 이 페이지의 결과에서 나옵니다. 자료를 공개해 준 출처에 감사드립니다. 특정 종목의 매수·매도 권유가 아닙니다.',
@@ -2805,9 +2805,9 @@ const INSL = {
    core: ['흔들리지 않는 핵심 종목', NP => `${NP}개 가중치 프리셋 중 4개 이상에서 선정된 종목을 총점 순으로 모았습니다.`, '조건에 맞는 종목이 없습니다.', '추천 종목 카드 보기 →'],
    opt: ['포트폴리오 구성 방법 비교', '종목 수 제한 아래 구성 방법별 사전 샤프 비율입니다. ★ = 이 페이지가 고른 최적 포트폴리오.', '아직 계산 중이거나 적격 종목이 부족합니다.', '포트폴리오 구성 보기 →'],
    risk: ['위험 점검', '시나리오별 추정 손익(포트폴리오 가중)과 위험 신호를 모았습니다.', (k, n) => `위험 신호가 있는 종목 ${k}/${n}`, '모멘텀·리스크 보기 →']},
-  pub: [['논문', '논문 보고서', '종목 수 제한 아래 한·미 혼합 포트폴리오 구성을 다룬 논문 형식 보고서입니다.', '열기 ↗'],
+  pub: [['주간 · 월간', '월간 리서치 북', '매주 나오는 주간 리포트를 한 권으로 묶은 월간 책자입니다. 종목 변화, 12가지 포트폴리오, 고확신 명단, 위험을 도표로 봅니다.', '열기 ↗', 'book'],
    ['보고서', '투자 보고서 요약', '투자 결론, 핵심 요약, 추천 종목 표, 시나리오 요약', '열기 →'],
-   ['방법론', '방법론·코드', '점수 계산 방식, 백테스트, Colab 실행법, 전체 코드', '열기 →'],
+   ['기술문서', 'Technology Document', 'Python 프로그램, Excel 모형, 자료 처리와 운영 방법을 정리한 월간 기술문서입니다.', '열기 ↗', 'tech'],
    ['정기 발행', '아침 보고서 메일', '마지막 결과를 매일 오전 6시 48분에 요약해 메일로 보냅니다.', '']]
  },
  en: {
@@ -2829,7 +2829,7 @@ const INSL = {
   serK: ['Tool', 'Analysis'], ewSvc: ['Early warning', 'KOSPI and S&P 500 fall probabilities, traffic-light alerts, scenarios and responses'],
   nl: [['Regular', 'Morning report email', 'The latest result is summarized and emailed every day at 6:48 AM, with an English translation.', '06:48', ''],
    ['Alert', 'Early-warning traffic light', 'Recalculates the KOSPI and S&P 500 fall probabilities and alert levels each time you upload a result workbook.', '', 'ew'],
-   ['Paper', 'Paper appendix', 'The artifact’s results, collected in the Korean and English appendices of the research paper.', '§', 'paper']],
+   ['Paper', 'Methodology paper', 'Formulas and tests behind the 12 methods, with the latest results in Korean and English appendices.', '§', 'paper']],
   ackP: 'With thanks to the sources below.',
   allT: 'All insights', allS: 'Filter with the topic buttons above. Open a card to go to the screen behind it.',
   ackT: 'Acknowledgments and data sources', ackS: 'Every insight comes from this page’s results, calculated from the data below. We thank the sources that make this data public. Nothing here is a recommendation to buy or sell any stock.',
@@ -2858,9 +2858,9 @@ const INSL = {
    core: ['Core stocks that hold their place', NP => `Stocks selected in at least 4 of ${NP} weight presets, by total score.`, 'No stock meets this condition.', 'See top picks →'],
    opt: ['Portfolio construction compared', 'Ex-ante Sharpe ratio by construction method under the stock-count limit. ★ = the optimal portfolio chosen on this page.', 'Still calculating, or too few eligible stocks.', 'See portfolio construction →'],
    risk: ['Risk check', 'Estimated P&L by scenario (portfolio-weighted) and risk flags in one place.', (k, n) => `${k} of ${n} stocks carry a risk flag`, 'See momentum & risk →']},
-  pub: [['Paper', 'Research paper', 'A paper-style report on building a mixed Korea–US portfolio under a stock-count limit.', 'Open ↗'],
+  pub: [['Weekly · monthly', 'Monthly Research Book', 'The weekly reports bound into one monthly booklet: changes in picks, 12 portfolios, a conviction list and risks in numbered exhibits.', 'Open ↗', 'book'],
    ['Report', 'Report summary', 'Investment conclusion, executive summary, top-picks table, scenario summary', 'Open →'],
-   ['Method', 'Method & code', 'How scores are calculated, backtest, how to run in Colab, full code', 'Open →'],
+   ['Tech Doc', 'Technology Document', 'A monthly manual for the Python program, the Excel model, data handling and operation.', 'Open ↗', 'tech'],
    ['Regular', 'Morning report email', 'The latest result is summarized and emailed every day at 6:48 AM.', '']]
  }
 }[PAGE_LANG] || null;
@@ -2982,11 +2982,11 @@ function insights() {
   insPub(D);
 }
 function insPub(D) {
-  const L = INSL, ext = document.querySelector('#tabs a.ext'), href = ext ? ext.getAttribute('href') : '';
+  const L = INSL, href = 'https://claude.ai/artifact/KavbC9ErxmhZX4pthqkZeF#758f274b-03e4', REP = {book: 'https://claude.ai/artifact/CnNgPfpCqDmAMDGBcW1Pwj', tech: 'https://claude.ai/artifact/9CdFrkQhEHt6sXBe8G9nyc'};
   const yr = (String(meta.run_at || '').match(/20\d\d/) || [String(new Date().getFullYear())])[0];
   /* 보고서: 책 표지 카드 */
   const go = ['', 'summary', 'method'], BC = ['#0b2147', 'var(--red)', 'var(--slate)'];
-  $('insBooks').innerHTML = L.pub.slice(0, 3).map(([k, t, d_, b], i) => `<article style="--kc:${BC[i]}"><div class="insCover" style="${phS([2, 1, 6][i])}"><i>Our Insight · ${esc(k)}</i><b>${esc(t)}</b><em>${yr}</em></div><div><span class="insK" style="color:var(--red)">${esc(k)}</span><h3>${esc(t)}</h3><p>${esc(d_)}</p>${i === 0 && href ? `<a class="insMore" href="${esc(href)}" target="_blank" rel="noopener">${esc(b)}</a>` : go[i] ? `<button class="insMore" type="button" data-go="${go[i]}">${esc(b)}</button>` : ''}</div></article>`).join('');
+  $('insBooks').innerHTML = L.pub.slice(0, 3).map(([k, t, d_, b, rp], i) => `<article style="--kc:${BC[i]}"><div class="insCover" style="${phS([2, 1, 6][i])}"><i>Our Insight · ${esc(k)}</i><b>${esc(t)}</b><em>${yr}</em></div><div><span class="insK" style="color:var(--red)">${esc(k)}</span><h3>${esc(t)}</h3><p>${esc(d_)}</p>${rp ? `<a class="insMore" href="${esc(REP[rp])}" target="_blank" rel="noopener">${esc(b)}</a>` : go[i] ? `<button class="insMore" type="button" data-go="${go[i]}">${esc(b)}</button>` : ''}</div></article>`).join('');
   /* 정기 발행: 정사각형 썸네일 카드 */
   const ewc = EW && EW.cur && (EW.cur.KS || EW.cur.SP) ? EWLV[Math.max(EW.cur.KS ? ewLv(EW.cur.KS.p, EW.base) : 0, EW.cur.SP ? ewLv(EW.cur.SP.p, EW.base) : 0)] : null;
   const NC = ['var(--deep2)', ewc ? ewc[1] : '#c99a06', 'var(--slate)'];
@@ -3022,6 +3022,8 @@ const BLOGL = {
   resT: (c, t) => `이번 분석의 ${c}: ${t}`, resL: (n, e) => `선정 ${n}종목 포트폴리오를 적격 ${e}종목 모집단과 비교한 결과 가운데 이 주제에 해당하는 내용을 정리했습니다. 설정이나 올린 데이터가 바뀌면 이 글도 함께 다시 쓰입니다.`,
   sample: '지금은 가상 예시 데이터로 계산한 결과입니다. 결과 엑셀을 올리면 실제 결과로 바뀝니다.',
   fixed: [
+   ["2026-12-29", "feat", "종목 선택기를 휴대폰과 iPad에 앱으로 설치할 수 있습니다", "APP", "home", ["홈 화면 아래의 앱으로 설치에서 안드로이드 설치 파일을 받거나 iPad 설치 주소를 열 수 있습니다. 설치한 앱은 인터넷 없이도 열립니다.", "앱에는 데이터가 들어 있지 않습니다. 데이터 파일 받기로 지금 데이터를 받아 앱에 올리면 같은 결과를 볼 수 있습니다. 앱은 이 화면과 자동으로 맞춰지지 않으므로, 데이터가 바뀌면 파일을 다시 올려야 합니다."]],
+   ['2026-12-29', 'feat', '주간 리포트를 한 권으로 묶은 월간 리서치 북이 나왔습니다', 'BOOK', 'insight', ['논문 보고서 자리에 월간 리서치 북이 들어왔습니다. 매주 나오는 주간 리포트가 장으로 쌓이고, 맨 앞에는 이달의 요약과 주별 비교가 있습니다.', '방법론·코드 보고서는 Technology Document로 바뀌었습니다. Python 프로그램, Excel 모형, 자료 처리, 운영 방법과 이달의 변경을 월간판으로 정리합니다.', '12가지 방법의 수식과 검증을 담은 논문은 그대로 있으며, Our Insight의 정기 발행에서 열 수 있습니다.']],
    ['2026-12-23', 'feat', '데이터를 올리면 조기경보 결과까지 저장해 논문 갱신에 씁니다', 'SYNC', 'ew', ['이제 결과 엑셀을 올리면 조기경보 메뉴를 열지 않아도 AI 조기경보 모형을 바로 학습하고, 그 결과(하락 확률, 모형별 AUC, 검정, 연도별 AUC)를 종목 선정·포트폴리오 결과와 함께 저장합니다.', '예전에는 조기경보 탭을 열어야만 학습되었고, 포트폴리오를 다시 계산하면 저장된 조기경보 결과가 지워졌습니다. 이 문제도 고쳤습니다.', '저장된 최신 결과는 하루 몇 차례 자동 작업이 읽어 논문(한국어·영어 본문과 부록)의 숫자를 새 데이터에 맞게 고칩니다.']],
    ['2026-12-19', 'feat', '블로그를 넘겨 보는 카드로, 썸네일은 주제별 사진으로', 'IMG', 'blog', ['블로그 글을 가로로 넘겨 보는 카드로 바꿨습니다. 카드 위쪽은 사진, 아래쪽은 주제·제목·날짜·읽는 시간이 있는 패널입니다. 화살표 버튼, 아래 점 표시, 키보드 좌우 방향키로 넘길 수 있습니다.', '카드의 북마크 버튼으로 나중에 읽을 글을 표시해 두면 그 기기에서 다시 열어도 표시가 남습니다. 공유 버튼은 글 제목, 날짜, 첫 문단을 복사해 메일이나 메신저에 바로 붙일 수 있게 합니다.', '블로그 카드는 AI 분석 시스템이라는 성격에 맞춰 라벤더와 푸른빛의 파스텔 그라데이션 패널에 AI 관련 그림을 씁니다. 신경망, 입자 파동, 칩, 데이터 구 그림은 직접 만들었고, 기계 학습으로 만든 데이터 아트와 프로세서 칩 사진을 함께 씁니다. Our Insight의 특집 컬렉션, 보고서 표지, 정기 발행, 시리즈 카드는 주제별 사진(조기경보는 폭풍과 번개, 시장·업종은 컨테이너 항구 등)을 씁니다.', '모든 사진은 무료로 쓸 수 있는 것만 골랐습니다(CC0, 퍼블릭 도메인, CC BY, CC BY-SA). 작가와 라이선스는 Our Insight 맨 아래 데이터 출처의 사진 항목에 있습니다.']],
    ['2026-12-19', 'feat', 'Our Insight를 분석 결과 결산 화면으로 다시 구성했습니다', 'Top 10', 'insight', ['Our Insight는 이번 분석에서 나온 인사이트를 한 화면에서 훑어보고 근거가 되는 분석 화면으로 바로 이동하는 곳입니다. 첫 화면, 주제별 Top 10, 특집 컬렉션(흔들리지 않는 핵심 종목, 포트폴리오 구성 방법 비교, 위험 점검), 보고서(논문, 투자 보고서 요약, 방법론·코드), 정기 발행(아침 보고서 메일, 조기경보 신호등, 논문 부록), 분석 화면과 도구, 데이터 출처 순서입니다.', 'Top 10은 주제별 아코디언입니다. 주제 이름 옆의 ＋를 누르면 그 주제의 순위 목록이 펼쳐지고, 한 번에 한 주제만 열립니다. 항목을 누르면 근거가 있는 화면으로 이동합니다.']],
@@ -3041,6 +3043,8 @@ const BLOGL = {
   resT: (c, t) => `${c} in this analysis: ${t}`, resL: (n, e) => `What stood out on this topic when we compared the ${n}-stock portfolio with the ${e} eligible stocks. This post is rewritten whenever the settings or uploaded data change.`,
   sample: 'These results come from hypothetical sample data. Upload a result workbook to see real results.',
   fixed: [
+   ["2026-12-29", "feat", "You can now install the stock selector as an app on your phone and iPad", "APP", "home", ["Under Install the app at the bottom of Home, get the Android install file or open the iPad install address. The installed app opens without internet.", "The app comes without data. Use Get the data file and upload that file in the app to see the same results. The app does not sync with this page, so upload the file again when the data changes."]],
+   ['2026-12-29', 'feat', 'Weekly reports now come bound in a Monthly Research Book', 'BOOK', 'insight', ['The Monthly Research Book takes the place of the paper report. Each weekly report becomes a chapter, and the front holds a monthly summary and a week-by-week comparison.', 'The method and code report is now a Technology Document: a monthly edition covering the Python program, the Excel model, data handling, operations and the month’s changes.', 'The paper with the formulas and tests behind the 12 methods is still there. Open it from the regular updates in Our Insight.']],
    ['2026-12-23', 'feat', 'Uploads now save early-warning results too, and the paper is updated from them', 'SYNC', 'ew', ['When you upload a results workbook, the AI early-warning model now trains right away, without opening its tab, and its results (fall probabilities, AUC by model, tests, AUC by year) are saved together with the stock selection and portfolio results.', 'Before, the model trained only when its tab was opened, and recalculating the portfolio wiped the saved early-warning results. That is fixed too.', 'A scheduled task reads the latest saved results several times a day and updates the figures in the paper (Korean and English body and appendix) to the new data.']],
    ['2026-12-19', 'feat', 'A swipeable blog, with topic photos as thumbnails', 'IMG', 'blog', ['Blog posts are now cards you swipe through sideways. Each card has a photo on top and a panel below with the topic, title, date and reading time. Use the arrow buttons, the dots below, or the left and right arrow keys.', 'Bookmark a post to read later and the mark stays on that device. The share button copies the title, date and first paragraph so you can paste them straight into an email or chat.', 'To fit an AI-driven analysis system, blog cards use a pastel lavender-to-blue gradient panel with AI imagery: neural network, particle wave, chip and data sphere images made for this artifact, plus machine-learning data art and a processor chip. The Our Insight collections, report covers, regular updates and series cards keep topic photos (storms and lightning for early warning, a container port for markets and sectors, and so on).', 'Every photo is free to use (CC0, public domain, CC BY or CC BY-SA). Photographers and licenses are listed under Photos in the data sources at the bottom of Our Insight.']],
    ['2026-12-19', 'feat', 'Our Insight, rebuilt as a review of the analysis results', 'Top 10', 'insight', ['Our Insight is where you scan every insight from this analysis on one screen and jump to the analysis behind it. It runs: opening screen, top 10 by topic, special collections (core stocks that survive any weighting, portfolio construction compared, risk check), reports (paper, investment report summary, method and code), regular updates (morning report email, early-warning traffic light, paper appendix), analysis screens and tools, and data sources.', 'The top 10 is an accordion by topic. Press ＋ next to a topic to unfold its ranked list; only one topic is open at a time. Choose an item to go to the screen behind it.']],
